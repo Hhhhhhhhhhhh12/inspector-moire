@@ -7,6 +7,8 @@ enum RenderColorSpace: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    var isSelectable: Bool { self != .rec709Full }
+
     var displayName: String {
         switch self {
         case .rec709Legal: "Rec.709 Legal (16–235)"
