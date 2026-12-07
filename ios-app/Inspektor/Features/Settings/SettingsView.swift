@@ -39,7 +39,11 @@ struct SettingsView: View {
                             Text(cs.displayName)
                                 .foregroundStyle(.white)
                                 .font(.system(size: 14))
-                            if cs == .rec709Legal {
+                            if !cs.isSelectable {
+                                Text("Derzeit nicht verfügbar")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Color.appSecondary)
+                            } else if cs == .rec709Legal {
                                 Text("Default — verifiziert gegen DIT-Referenzclip")
                                     .font(.system(size: 11))
                                     .foregroundStyle(Color.appSecondary)
@@ -53,6 +57,7 @@ struct SettingsView: View {
                         }
                     }
                 }
+                .disabled(!cs.isSelectable)
                 .listRowBackground(Color.appSurface)
             }
         } header: {
